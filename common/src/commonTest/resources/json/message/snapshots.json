@@ -1,0 +1,48 @@
+{
+  "attachments": [],
+  "tts": false,
+  "embeds": [],
+  "timestamp": "2026-11-30T12:00:00.000000+00:00",
+  "mention_everyone": false,
+  "id": "1440000000000000001",
+  "pinned": false,
+  "edited_timestamp": null,
+  "author": {
+    "username": "forwarder",
+    "discriminator": "0",
+    "global_name": null,
+    "id": "53908099506183680",
+    "avatar": null
+  },
+  "mention_roles": [],
+  "content": "check this out",
+  "channel_id": "290926798999357250",
+  "mentions": [],
+  "type": 0,
+  "message_snapshots": [
+    {
+      "message": {
+        "attachments": [],
+        "tts": false,
+        "embeds": [],
+        "timestamp": "2026-11-29T10:00:00.000000+00:00",
+        "mention_everyone": false,
+        "id": "1440000000000000000",
+        "pinned": false,
+        "edited_timestamp": null,
+        "author": {
+          "username": "origin",
+          "discriminator": "0",
+          "global_name": null,
+          "id": "53908099506183681",
+          "avatar": null
+        },
+        "mention_roles": [],
+        "content": "forwarded content",
+        "channel_id": "290926798999357251",
+        "mentions": [],
+        "type": 0
+      }
+    }
+  ]
+}
