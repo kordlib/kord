@@ -18,6 +18,7 @@ import dev.kord.core.event.role.RoleUpdateEvent
 import dev.kord.core.event.user.PresenceUpdateEvent
 import dev.kord.gateway.*
 import dev.kord.gateway.SoundboardSounds
+import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.singleOrNull
 import kotlinx.coroutines.flow.toSet
@@ -269,7 +270,20 @@ internal class GuildEventHandler : BaseGatewayEventHandler() {
                 idEq(MemberData::guildId, guildId)
             }.singleOrNull()
 
-            kord.cache.query { idEq(UserData::id, userData.id) }.remove()
+            // only this guild's membership is gone; the user record is shared by every guild the user is in, so it
+            // can only be dropped once no other cached membership remains
+            kord.cache.query {
+                idEq(MemberData::userId, userData.id)
+                idEq(MemberData::guildId, guildId)
+            }.remove()
+
+            val isLastMembership = kord.cache.query {
+                idEq(MemberData::userId, userData.id)
+            }.firstOrNull() == null
+
+            if (isLastMembership) {
+                kord.cache.query { idEq(UserData::id, userData.id) }.remove()
+            }
 
             val user = User(userData, kord)
             val old = oldData?.let { Member(it, userData, kord) }
