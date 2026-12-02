@@ -109,4 +109,20 @@ class MessageTest {
             )
         }
     }
+
+    @Test
+    @JsName("test4")
+    fun `Message snapshots serialization`() = runTest {
+        val message = Json.decodeFromString(DiscordMessage.serializer(), file("snapshots"))
+
+        with(message) {
+            messageSnapshots.value!!.size shouldBe 1
+            with(messageSnapshots.value!!.first().message) {
+                id shouldBe "1440000000000000000"
+                content shouldBe "forwarded content"
+                channelId shouldBe "290926798999357251"
+                type shouldBe MessageType.Default
+            }
+        }
+    }
 }

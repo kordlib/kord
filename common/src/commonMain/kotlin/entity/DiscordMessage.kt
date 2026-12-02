@@ -238,6 +238,7 @@ public data class DiscordMessage(
     val applicationId: OptionalSnowflake = OptionalSnowflake.Missing,
     @SerialName("message_reference")
     val messageReference: Optional<DiscordMessageReference> = Optional.Missing(),
+    @SerialName("message_snapshots")
     val messageSnapshots: Optional<List<DiscordMessageSnapshot>> = Optional.Missing(),
     val flags: Optional<MessageFlags> = Optional.Missing(),
     @SerialName("sticker_items")
