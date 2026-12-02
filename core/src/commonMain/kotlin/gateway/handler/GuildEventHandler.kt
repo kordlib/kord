@@ -279,7 +279,7 @@ internal class GuildEventHandler : BaseGatewayEventHandler() {
 
             val isLastMembership = kord.cache.query {
                 idEq(MemberData::userId, userData.id)
-            }.firstOrNull() == null
+            }.asFlow().firstOrNull() == null
 
             if (isLastMembership) {
                 kord.cache.query { idEq(UserData::id, userData.id) }.remove()
