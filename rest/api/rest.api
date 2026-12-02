@@ -7614,6 +7614,7 @@ public final class dev/kord/rest/request/KtorRequestHandler : dev/kord/rest/requ
 public final class dev/kord/rest/request/KtorRequestHandlerKt {
 	public static final fun KtorRequestHandler (Ljava/lang/String;Ldev/kord/rest/ratelimit/RequestRateLimiter;Lkotlin/time/Clock;Lkotlinx/serialization/json/Json;)Ldev/kord/rest/request/KtorRequestHandler;
 	public static synthetic fun KtorRequestHandler$default (Ljava/lang/String;Ldev/kord/rest/ratelimit/RequestRateLimiter;Lkotlin/time/Clock;Lkotlinx/serialization/json/Json;ILjava/lang/Object;)Ldev/kord/rest/request/KtorRequestHandler;
+	public static final fun from (Ldev/kord/rest/ratelimit/RequestResponse$Companion;Lio/ktor/client/statement/HttpResponse;Ljava/lang/String;Lkotlin/time/Clock;)Ldev/kord/rest/ratelimit/RequestResponse;
 	public static final fun from (Ldev/kord/rest/ratelimit/RequestResponse$Companion;Lio/ktor/client/statement/HttpResponse;Lkotlin/time/Clock;)Ldev/kord/rest/ratelimit/RequestResponse;
 }
 

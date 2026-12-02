@@ -12,7 +12,11 @@ import io.ktor.client.statement.*
 import io.ktor.http.*
 import io.ktor.http.content.*
 import kotlin.time.Clock
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 
 internal val jsonDefault = Json {
     encodeDefaults = false
@@ -39,16 +43,17 @@ public class KtorRequestHandler(
     private val logger = KotlinLogging.logger("[R]:[KTOR]:[${requestRateLimiter::class.simpleName}]")
 
     override tailrec suspend fun <B : Any, R> handle(request: Request<B, R>): R {
-        val response = requestRateLimiter.consume(request) {
+        val (response, body) = requestRateLimiter.consume(request) {
             val httpRequest = client.createRequest(request)
             val response = httpRequest.execute()
 
-            it.complete(RequestResponse.from(response, clock))
+            // Read the body once so it is available to both the rate limiter and the response mapping
+            val body = response.bodyAsText()
+            it.complete(RequestResponse.from(response, body, clock))
 
-            response
+            response to body
         }
 
-        val body = response.bodyAsText()
         return when {
             response.isRateLimit -> {
                 logger.debug { response.logString(body) }
@@ -132,4 +137,36 @@ public fun RequestResponse.Companion.from(response: HttpResponse, clock: Clock):
         response.isError -> RequestResponse.Error
         else -> RequestResponse.Accepted(bucket, rateLimit, reset)
     }
+}
+
+/**
+ * Builds a [RequestResponse] taking the 429 body's `retry_after` into account.
+ *
+ * For rate limit responses, Discord reports the actual wait time in the body's `retry_after` field, which can be far
+ * longer than the `X-RateLimit-Reset-After` header (resource-scoped limits in particular). Scheduling by the header
+ * alone retries well before the limit is lifted, so the two sources are compared and the later reset wins.
+ */
+public fun RequestResponse.Companion.from(response: HttpResponse, body: String, clock: Clock): RequestResponse {
+    val base = from(response, clock)
+    if (!response.isRateLimit) return base
+
+    val declared = base.reset
+    val fromBody = bodyRetryAfter(body)?.let { clock.now().plus(it) } ?: return base
+    val reset = if (declared != null && declared.value >= fromBody) declared else Reset(fromBody)
+
+    return when (base) {
+        is RequestResponse.GlobalRateLimit -> base.copy(reset = reset)
+        is RequestResponse.BucketRateLimit -> base.copy(reset = reset)
+        else -> base
+    }
+}
+
+private fun bodyRetryAfter(body: String): Duration? {
+    val json = try {
+        Json.parseToJsonElement(body).jsonObject
+    } catch (_: Exception) {
+        return null
+    }
+    val retryAfter = json["retry_after"]?.jsonPrimitive?.content?.toDoubleOrNull() ?: return null
+    return retryAfter.seconds
 }
