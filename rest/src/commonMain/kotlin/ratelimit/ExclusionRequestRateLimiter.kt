@@ -24,7 +24,12 @@ public class ExclusionRequestRateLimiter(clock: Clock = Clock.System) : Abstract
 
     override suspend fun await(request: Request<*, *>): RequestToken {
         sequentialLock.lock()
-        return super.await(request)
+        try {
+            return super.await(request)
+        } catch (e: Throwable) {
+            sequentialLock.unlock()
+            throw e
+        }
     }
 
     override fun newToken(request: Request<*, *>, buckets: List<Bucket>): RequestToken {
@@ -39,8 +44,11 @@ public class ExclusionRequestRateLimiter(clock: Clock = Clock.System) : Abstract
         AbstractRequestToken(rateLimiter, identity, requestBuckets) {
 
         override suspend fun complete(response: RequestResponse) {
-            super.complete(response)
-            sequentialLock.unlock()
+            try {
+                super.complete(response)
+            } finally {
+                sequentialLock.unlock()
+            }
         }
 
     }
