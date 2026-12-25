@@ -4275,13 +4275,13 @@ final class dev.kord.common.entity/DiscordMessageReference { // dev.kord.common.
 }
 
 final class dev.kord.common.entity/DiscordMessageSnapshot { // dev.kord.common.entity/DiscordMessageSnapshot|null[0]
-    constructor <init>(dev.kord.common.entity/DiscordMessage) // dev.kord.common.entity/DiscordMessageSnapshot.<init>|<init>(dev.kord.common.entity.DiscordMessage){}[0]
+    constructor <init>(dev.kord.common.entity/DiscordMessageSnapshotInner) // dev.kord.common.entity/DiscordMessageSnapshot.<init>|<init>(dev.kord.common.entity.DiscordMessageSnapshotInner){}[0]
 
     final val message // dev.kord.common.entity/DiscordMessageSnapshot.message|{}message[0]
-        final fun <get-message>(): dev.kord.common.entity/DiscordMessage // dev.kord.common.entity/DiscordMessageSnapshot.message.<get-message>|<get-message>(){}[0]
+        final fun <get-message>(): dev.kord.common.entity/DiscordMessageSnapshotInner // dev.kord.common.entity/DiscordMessageSnapshot.message.<get-message>|<get-message>(){}[0]
 
-    final fun component1(): dev.kord.common.entity/DiscordMessage // dev.kord.common.entity/DiscordMessageSnapshot.component1|component1(){}[0]
-    final fun copy(dev.kord.common.entity/DiscordMessage = ...): dev.kord.common.entity/DiscordMessageSnapshot // dev.kord.common.entity/DiscordMessageSnapshot.copy|copy(dev.kord.common.entity.DiscordMessage){}[0]
+    final fun component1(): dev.kord.common.entity/DiscordMessageSnapshotInner // dev.kord.common.entity/DiscordMessageSnapshot.component1|component1(){}[0]
+    final fun copy(dev.kord.common.entity/DiscordMessageSnapshotInner = ...): dev.kord.common.entity/DiscordMessageSnapshot // dev.kord.common.entity/DiscordMessageSnapshot.copy|copy(dev.kord.common.entity.DiscordMessageSnapshotInner){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // dev.kord.common.entity/DiscordMessageSnapshot.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // dev.kord.common.entity/DiscordMessageSnapshot.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // dev.kord.common.entity/DiscordMessageSnapshot.toString|toString(){}[0]
@@ -4297,6 +4297,64 @@ final class dev.kord.common.entity/DiscordMessageSnapshot { // dev.kord.common.e
 
     final object Companion { // dev.kord.common.entity/DiscordMessageSnapshot.Companion|null[0]
         final fun serializer(): kotlinx.serialization/KSerializer<dev.kord.common.entity/DiscordMessageSnapshot> // dev.kord.common.entity/DiscordMessageSnapshot.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class dev.kord.common.entity/DiscordMessageSnapshotInner { // dev.kord.common.entity/DiscordMessageSnapshotInner|null[0]
+    constructor <init>(kotlin/String, kotlin.time/Instant, kotlin.time/Instant?, kotlin.collections/List<dev.kord.common.entity/DiscordOptionallyMemberUser>, dev.kord.common.entity.optional/Optional<kotlin.collections/List<dev.kord.common.entity/Snowflake>> = ..., kotlin.collections/List<dev.kord.common.entity/DiscordAttachment>, kotlin.collections/List<dev.kord.common.entity/DiscordEmbed>, dev.kord.common.entity/MessageType, dev.kord.common.entity.optional/Optional<dev.kord.common.entity/MessageFlags> = ..., dev.kord.common.entity.optional/Optional<kotlin.collections/List<dev.kord.common.entity/DiscordStickerItem>> = ..., dev.kord.common.entity.optional/Optional<kotlin.collections/List<dev.kord.common.entity/DiscordComponent>> = ...) // dev.kord.common.entity/DiscordMessageSnapshotInner.<init>|<init>(kotlin.String;kotlin.time.Instant;kotlin.time.Instant?;kotlin.collections.List<dev.kord.common.entity.DiscordOptionallyMemberUser>;dev.kord.common.entity.optional.Optional<kotlin.collections.List<dev.kord.common.entity.Snowflake>>;kotlin.collections.List<dev.kord.common.entity.DiscordAttachment>;kotlin.collections.List<dev.kord.common.entity.DiscordEmbed>;dev.kord.common.entity.MessageType;dev.kord.common.entity.optional.Optional<dev.kord.common.entity.MessageFlags>;dev.kord.common.entity.optional.Optional<kotlin.collections.List<dev.kord.common.entity.DiscordStickerItem>>;dev.kord.common.entity.optional.Optional<kotlin.collections.List<dev.kord.common.entity.DiscordComponent>>){}[0]
+
+    final val attachments // dev.kord.common.entity/DiscordMessageSnapshotInner.attachments|{}attachments[0]
+        final fun <get-attachments>(): kotlin.collections/List<dev.kord.common.entity/DiscordAttachment> // dev.kord.common.entity/DiscordMessageSnapshotInner.attachments.<get-attachments>|<get-attachments>(){}[0]
+    final val components // dev.kord.common.entity/DiscordMessageSnapshotInner.components|{}components[0]
+        final fun <get-components>(): dev.kord.common.entity.optional/Optional<kotlin.collections/List<dev.kord.common.entity/DiscordComponent>> // dev.kord.common.entity/DiscordMessageSnapshotInner.components.<get-components>|<get-components>(){}[0]
+    final val content // dev.kord.common.entity/DiscordMessageSnapshotInner.content|{}content[0]
+        final fun <get-content>(): kotlin/String // dev.kord.common.entity/DiscordMessageSnapshotInner.content.<get-content>|<get-content>(){}[0]
+    final val editedTimestamp // dev.kord.common.entity/DiscordMessageSnapshotInner.editedTimestamp|{}editedTimestamp[0]
+        final fun <get-editedTimestamp>(): kotlin.time/Instant? // dev.kord.common.entity/DiscordMessageSnapshotInner.editedTimestamp.<get-editedTimestamp>|<get-editedTimestamp>(){}[0]
+    final val embeds // dev.kord.common.entity/DiscordMessageSnapshotInner.embeds|{}embeds[0]
+        final fun <get-embeds>(): kotlin.collections/List<dev.kord.common.entity/DiscordEmbed> // dev.kord.common.entity/DiscordMessageSnapshotInner.embeds.<get-embeds>|<get-embeds>(){}[0]
+    final val flags // dev.kord.common.entity/DiscordMessageSnapshotInner.flags|{}flags[0]
+        final fun <get-flags>(): dev.kord.common.entity.optional/Optional<dev.kord.common.entity/MessageFlags> // dev.kord.common.entity/DiscordMessageSnapshotInner.flags.<get-flags>|<get-flags>(){}[0]
+    final val mentionRoles // dev.kord.common.entity/DiscordMessageSnapshotInner.mentionRoles|{}mentionRoles[0]
+        final fun <get-mentionRoles>(): dev.kord.common.entity.optional/Optional<kotlin.collections/List<dev.kord.common.entity/Snowflake>> // dev.kord.common.entity/DiscordMessageSnapshotInner.mentionRoles.<get-mentionRoles>|<get-mentionRoles>(){}[0]
+    final val mentions // dev.kord.common.entity/DiscordMessageSnapshotInner.mentions|{}mentions[0]
+        final fun <get-mentions>(): kotlin.collections/List<dev.kord.common.entity/DiscordOptionallyMemberUser> // dev.kord.common.entity/DiscordMessageSnapshotInner.mentions.<get-mentions>|<get-mentions>(){}[0]
+    final val stickers // dev.kord.common.entity/DiscordMessageSnapshotInner.stickers|{}stickers[0]
+        final fun <get-stickers>(): dev.kord.common.entity.optional/Optional<kotlin.collections/List<dev.kord.common.entity/DiscordStickerItem>> // dev.kord.common.entity/DiscordMessageSnapshotInner.stickers.<get-stickers>|<get-stickers>(){}[0]
+    final val timestamp // dev.kord.common.entity/DiscordMessageSnapshotInner.timestamp|{}timestamp[0]
+        final fun <get-timestamp>(): kotlin.time/Instant // dev.kord.common.entity/DiscordMessageSnapshotInner.timestamp.<get-timestamp>|<get-timestamp>(){}[0]
+    final val type // dev.kord.common.entity/DiscordMessageSnapshotInner.type|{}type[0]
+        final fun <get-type>(): dev.kord.common.entity/MessageType // dev.kord.common.entity/DiscordMessageSnapshotInner.type.<get-type>|<get-type>(){}[0]
+
+    final fun component1(): kotlin/String // dev.kord.common.entity/DiscordMessageSnapshotInner.component1|component1(){}[0]
+    final fun component10(): dev.kord.common.entity.optional/Optional<kotlin.collections/List<dev.kord.common.entity/DiscordStickerItem>> // dev.kord.common.entity/DiscordMessageSnapshotInner.component10|component10(){}[0]
+    final fun component11(): dev.kord.common.entity.optional/Optional<kotlin.collections/List<dev.kord.common.entity/DiscordComponent>> // dev.kord.common.entity/DiscordMessageSnapshotInner.component11|component11(){}[0]
+    final fun component2(): kotlin.time/Instant // dev.kord.common.entity/DiscordMessageSnapshotInner.component2|component2(){}[0]
+    final fun component3(): kotlin.time/Instant? // dev.kord.common.entity/DiscordMessageSnapshotInner.component3|component3(){}[0]
+    final fun component4(): kotlin.collections/List<dev.kord.common.entity/DiscordOptionallyMemberUser> // dev.kord.common.entity/DiscordMessageSnapshotInner.component4|component4(){}[0]
+    final fun component5(): dev.kord.common.entity.optional/Optional<kotlin.collections/List<dev.kord.common.entity/Snowflake>> // dev.kord.common.entity/DiscordMessageSnapshotInner.component5|component5(){}[0]
+    final fun component6(): kotlin.collections/List<dev.kord.common.entity/DiscordAttachment> // dev.kord.common.entity/DiscordMessageSnapshotInner.component6|component6(){}[0]
+    final fun component7(): kotlin.collections/List<dev.kord.common.entity/DiscordEmbed> // dev.kord.common.entity/DiscordMessageSnapshotInner.component7|component7(){}[0]
+    final fun component8(): dev.kord.common.entity/MessageType // dev.kord.common.entity/DiscordMessageSnapshotInner.component8|component8(){}[0]
+    final fun component9(): dev.kord.common.entity.optional/Optional<dev.kord.common.entity/MessageFlags> // dev.kord.common.entity/DiscordMessageSnapshotInner.component9|component9(){}[0]
+    final fun copy(kotlin/String = ..., kotlin.time/Instant = ..., kotlin.time/Instant? = ..., kotlin.collections/List<dev.kord.common.entity/DiscordOptionallyMemberUser> = ..., dev.kord.common.entity.optional/Optional<kotlin.collections/List<dev.kord.common.entity/Snowflake>> = ..., kotlin.collections/List<dev.kord.common.entity/DiscordAttachment> = ..., kotlin.collections/List<dev.kord.common.entity/DiscordEmbed> = ..., dev.kord.common.entity/MessageType = ..., dev.kord.common.entity.optional/Optional<dev.kord.common.entity/MessageFlags> = ..., dev.kord.common.entity.optional/Optional<kotlin.collections/List<dev.kord.common.entity/DiscordStickerItem>> = ..., dev.kord.common.entity.optional/Optional<kotlin.collections/List<dev.kord.common.entity/DiscordComponent>> = ...): dev.kord.common.entity/DiscordMessageSnapshotInner // dev.kord.common.entity/DiscordMessageSnapshotInner.copy|copy(kotlin.String;kotlin.time.Instant;kotlin.time.Instant?;kotlin.collections.List<dev.kord.common.entity.DiscordOptionallyMemberUser>;dev.kord.common.entity.optional.Optional<kotlin.collections.List<dev.kord.common.entity.Snowflake>>;kotlin.collections.List<dev.kord.common.entity.DiscordAttachment>;kotlin.collections.List<dev.kord.common.entity.DiscordEmbed>;dev.kord.common.entity.MessageType;dev.kord.common.entity.optional.Optional<dev.kord.common.entity.MessageFlags>;dev.kord.common.entity.optional.Optional<kotlin.collections.List<dev.kord.common.entity.DiscordStickerItem>>;dev.kord.common.entity.optional.Optional<kotlin.collections.List<dev.kord.common.entity.DiscordComponent>>){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.kord.common.entity/DiscordMessageSnapshotInner.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.kord.common.entity/DiscordMessageSnapshotInner.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.kord.common.entity/DiscordMessageSnapshotInner.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<dev.kord.common.entity/DiscordMessageSnapshotInner> { // dev.kord.common.entity/DiscordMessageSnapshotInner.$serializer|null[0]
+        final val descriptor // dev.kord.common.entity/DiscordMessageSnapshotInner.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // dev.kord.common.entity/DiscordMessageSnapshotInner.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // dev.kord.common.entity/DiscordMessageSnapshotInner.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): dev.kord.common.entity/DiscordMessageSnapshotInner // dev.kord.common.entity/DiscordMessageSnapshotInner.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, dev.kord.common.entity/DiscordMessageSnapshotInner) // dev.kord.common.entity/DiscordMessageSnapshotInner.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;dev.kord.common.entity.DiscordMessageSnapshotInner){}[0]
+    }
+
+    final object Companion { // dev.kord.common.entity/DiscordMessageSnapshotInner.Companion|null[0]
+        final val $childSerializers // dev.kord.common.entity/DiscordMessageSnapshotInner.Companion.$childSerializers|{}$childSerializers[0]
+
+        final fun serializer(): kotlinx.serialization/KSerializer<dev.kord.common.entity/DiscordMessageSnapshotInner> // dev.kord.common.entity/DiscordMessageSnapshotInner.Companion.serializer|serializer(){}[0]
     }
 }
 
