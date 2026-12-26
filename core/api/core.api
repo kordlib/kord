@@ -8315,7 +8315,7 @@ public final class dev/kord/core/entity/MessageSnapshot : dev/kord/core/KordObje
 	public final fun getEmbeds ()Ljava/util/List;
 	public final fun getFlags ()Ldev/kord/common/entity/MessageFlags;
 	public fun getKord ()Ldev/kord/core/Kord;
-	public final fun getMentionRoles ()Ljava/util/List;
+	public final fun getMentionRoles ()Ldev/kord/common/entity/optional/Optional;
 	public final fun getMentions ()Ljava/util/List;
 	public final fun getTimestamp ()Lkotlin/time/Instant;
 	public final fun getType ()Ldev/kord/common/entity/MessageType;

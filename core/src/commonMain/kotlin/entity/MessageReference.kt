@@ -3,7 +3,7 @@ package dev.kord.core.entity
 import dev.kord.common.entity.MessageFlags
 import dev.kord.common.entity.MessageType
 import dev.kord.common.entity.Snowflake
-import dev.kord.common.entity.optional.orEmpty
+import dev.kord.common.entity.optional.Optional
 import dev.kord.core.Kord
 import dev.kord.core.KordObject
 import dev.kord.core.behavior.GuildBehavior
@@ -35,5 +35,10 @@ public class MessageSnapshot(public val data: MessageSnapshotData, override val 
     public val editedTimestamp: Instant? get() = message.editedTimestamp
     public val flags: MessageFlags? get() = message.flags.value
     public val mentions: List<Snowflake> get() = message.mentions
-    public val mentionRoles: List<Snowflake> get() = message.mentionRoles.orEmpty()
+    /**
+     * Known bug: docs say this is required, but on gateway events it is missing,
+     * even when it is supposed to be non-empty. Seems to always be present on REST
+     * payloads though.
+     */
+    public val mentionRoles: Optional<List<Snowflake>> get() = message.mentionRoles
 }

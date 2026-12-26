@@ -10048,7 +10048,7 @@ final class dev.kord.core.entity/MessageSnapshot : dev.kord.core/KordObject { //
     final val kord // dev.kord.core.entity/MessageSnapshot.kord|{}kord[0]
         final fun <get-kord>(): dev.kord.core/Kord // dev.kord.core.entity/MessageSnapshot.kord.<get-kord>|<get-kord>(){}[0]
     final val mentionRoles // dev.kord.core.entity/MessageSnapshot.mentionRoles|{}mentionRoles[0]
-        final fun <get-mentionRoles>(): kotlin.collections/List<dev.kord.common.entity/Snowflake> // dev.kord.core.entity/MessageSnapshot.mentionRoles.<get-mentionRoles>|<get-mentionRoles>(){}[0]
+        final fun <get-mentionRoles>(): dev.kord.common.entity.optional/Optional<kotlin.collections/List<dev.kord.common.entity/Snowflake>> // dev.kord.core.entity/MessageSnapshot.mentionRoles.<get-mentionRoles>|<get-mentionRoles>(){}[0]
     final val mentions // dev.kord.core.entity/MessageSnapshot.mentions|{}mentions[0]
         final fun <get-mentions>(): kotlin.collections/List<dev.kord.common.entity/Snowflake> // dev.kord.core.entity/MessageSnapshot.mentions.<get-mentions>|<get-mentions>(){}[0]
     final val timestamp // dev.kord.core.entity/MessageSnapshot.timestamp|{}timestamp[0]

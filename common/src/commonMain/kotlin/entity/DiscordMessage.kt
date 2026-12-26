@@ -448,8 +448,9 @@ public data class DiscordMessageSnapshotInner(
     val editedTimestamp: Instant?,
     val mentions: List<DiscordOptionallyMemberUser>,
     /*
-     * Docs say this is required, but over the gateway it has been missing
-     * on messages I've forwarded, so treat it as optional
+     * Known bug: docs say this is required, but on gateway events it is missing,
+     * even when it is supposed to be non-empty. Seems to always be present on REST
+     * payloads though.
      */
     @SerialName("mention_roles")
     val mentionRoles: Optional<List<Snowflake>> = Optional.Missing(),
