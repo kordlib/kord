@@ -247,11 +247,6 @@ public data class DiscordMessage(
     val referencedMessage: Optional<DiscordMessage?> = Optional.Missing(),
     @SerialName("role_subscription_data")
     val roleSubscriptionData: Optional<RoleSubscription> = Optional.Missing(),
-
-    /*
-     * don't trust the docs:
-     * This is a list even though the docs say it's a component
-     */
     val components: Optional<List<DiscordComponent>> = Optional.Missing(),
     @SerialName("interaction_metadata")
     val interactionMetadata: Optional<DiscordInteractionMetadata> = Optional.Missing(),
@@ -446,7 +441,30 @@ public data class DiscordMessageReference(
 )
 
 @Serializable
-public data class DiscordMessageSnapshot(val message: DiscordMessage)
+public data class DiscordMessageSnapshotInner(
+    val content: String,
+    val timestamp: Instant,
+    @SerialName("edited_timestamp")
+    val editedTimestamp: Instant?,
+    val mentions: List<DiscordOptionallyMemberUser>,
+    /*
+     * Known bug: docs say this is required, but on gateway events it is missing,
+     * even when it is supposed to be non-empty. Seems to always be present on REST
+     * payloads though.
+     */
+    @SerialName("mention_roles")
+    val mentionRoles: Optional<List<Snowflake>> = Optional.Missing(),
+    val attachments: List<DiscordAttachment>,
+    val embeds: List<DiscordEmbed>,
+    val type: MessageType,
+    val flags: Optional<MessageFlags> = Optional.Missing(),
+    @SerialName("sticker_items")
+    val stickers: Optional<List<DiscordStickerItem>> = Optional.Missing(),
+    val components: Optional<List<DiscordComponent>> = Optional.Missing()
+)
+
+@Serializable
+public data class DiscordMessageSnapshot(val message: DiscordMessageSnapshotInner)
 
 /**
  * A representation of a [Discord Channel Mention structure](https://discord.com/developers/docs/resources/channel#channel-mention-object-channel-mention-structure).

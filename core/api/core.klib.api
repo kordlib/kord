@@ -5164,13 +5164,13 @@ final class dev.kord.core.cache.data/MessageReferenceData { // dev.kord.core.cac
 }
 
 final class dev.kord.core.cache.data/MessageSnapshotData { // dev.kord.core.cache.data/MessageSnapshotData|null[0]
-    constructor <init>(dev.kord.core.cache.data/MessageData) // dev.kord.core.cache.data/MessageSnapshotData.<init>|<init>(dev.kord.core.cache.data.MessageData){}[0]
+    constructor <init>(dev.kord.core.cache.data/MessageSnapshotDataInner) // dev.kord.core.cache.data/MessageSnapshotData.<init>|<init>(dev.kord.core.cache.data.MessageSnapshotDataInner){}[0]
 
     final val message // dev.kord.core.cache.data/MessageSnapshotData.message|{}message[0]
-        final fun <get-message>(): dev.kord.core.cache.data/MessageData // dev.kord.core.cache.data/MessageSnapshotData.message.<get-message>|<get-message>(){}[0]
+        final fun <get-message>(): dev.kord.core.cache.data/MessageSnapshotDataInner // dev.kord.core.cache.data/MessageSnapshotData.message.<get-message>|<get-message>(){}[0]
 
-    final fun component1(): dev.kord.core.cache.data/MessageData // dev.kord.core.cache.data/MessageSnapshotData.component1|component1(){}[0]
-    final fun copy(dev.kord.core.cache.data/MessageData = ...): dev.kord.core.cache.data/MessageSnapshotData // dev.kord.core.cache.data/MessageSnapshotData.copy|copy(dev.kord.core.cache.data.MessageData){}[0]
+    final fun component1(): dev.kord.core.cache.data/MessageSnapshotDataInner // dev.kord.core.cache.data/MessageSnapshotData.component1|component1(){}[0]
+    final fun copy(dev.kord.core.cache.data/MessageSnapshotDataInner = ...): dev.kord.core.cache.data/MessageSnapshotData // dev.kord.core.cache.data/MessageSnapshotData.copy|copy(dev.kord.core.cache.data.MessageSnapshotDataInner){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // dev.kord.core.cache.data/MessageSnapshotData.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // dev.kord.core.cache.data/MessageSnapshotData.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // dev.kord.core.cache.data/MessageSnapshotData.toString|toString(){}[0]
@@ -5187,6 +5187,65 @@ final class dev.kord.core.cache.data/MessageSnapshotData { // dev.kord.core.cach
     final object Companion { // dev.kord.core.cache.data/MessageSnapshotData.Companion|null[0]
         final fun from(dev.kord.common.entity/DiscordMessageSnapshot): dev.kord.core.cache.data/MessageSnapshotData // dev.kord.core.cache.data/MessageSnapshotData.Companion.from|from(dev.kord.common.entity.DiscordMessageSnapshot){}[0]
         final fun serializer(): kotlinx.serialization/KSerializer<dev.kord.core.cache.data/MessageSnapshotData> // dev.kord.core.cache.data/MessageSnapshotData.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class dev.kord.core.cache.data/MessageSnapshotDataInner { // dev.kord.core.cache.data/MessageSnapshotDataInner|null[0]
+    constructor <init>(kotlin/String, kotlin.time/Instant, kotlin.time/Instant?, kotlin.collections/List<dev.kord.common.entity/Snowflake>, dev.kord.common.entity.optional/Optional<kotlin.collections/List<dev.kord.common.entity/Snowflake>> = ..., kotlin.collections/List<dev.kord.core.cache.data/AttachmentData>, kotlin.collections/List<dev.kord.core.cache.data/EmbedData>, dev.kord.common.entity/MessageType, dev.kord.common.entity.optional/Optional<dev.kord.common.entity/MessageFlags> = ..., dev.kord.common.entity.optional/Optional<kotlin.collections/List<dev.kord.core.cache.data/StickerItemData>> = ..., dev.kord.common.entity.optional/Optional<kotlin.collections/List<dev.kord.core.cache.data/ComponentData>> = ...) // dev.kord.core.cache.data/MessageSnapshotDataInner.<init>|<init>(kotlin.String;kotlin.time.Instant;kotlin.time.Instant?;kotlin.collections.List<dev.kord.common.entity.Snowflake>;dev.kord.common.entity.optional.Optional<kotlin.collections.List<dev.kord.common.entity.Snowflake>>;kotlin.collections.List<dev.kord.core.cache.data.AttachmentData>;kotlin.collections.List<dev.kord.core.cache.data.EmbedData>;dev.kord.common.entity.MessageType;dev.kord.common.entity.optional.Optional<dev.kord.common.entity.MessageFlags>;dev.kord.common.entity.optional.Optional<kotlin.collections.List<dev.kord.core.cache.data.StickerItemData>>;dev.kord.common.entity.optional.Optional<kotlin.collections.List<dev.kord.core.cache.data.ComponentData>>){}[0]
+
+    final val attachments // dev.kord.core.cache.data/MessageSnapshotDataInner.attachments|{}attachments[0]
+        final fun <get-attachments>(): kotlin.collections/List<dev.kord.core.cache.data/AttachmentData> // dev.kord.core.cache.data/MessageSnapshotDataInner.attachments.<get-attachments>|<get-attachments>(){}[0]
+    final val components // dev.kord.core.cache.data/MessageSnapshotDataInner.components|{}components[0]
+        final fun <get-components>(): dev.kord.common.entity.optional/Optional<kotlin.collections/List<dev.kord.core.cache.data/ComponentData>> // dev.kord.core.cache.data/MessageSnapshotDataInner.components.<get-components>|<get-components>(){}[0]
+    final val content // dev.kord.core.cache.data/MessageSnapshotDataInner.content|{}content[0]
+        final fun <get-content>(): kotlin/String // dev.kord.core.cache.data/MessageSnapshotDataInner.content.<get-content>|<get-content>(){}[0]
+    final val editedTimestamp // dev.kord.core.cache.data/MessageSnapshotDataInner.editedTimestamp|{}editedTimestamp[0]
+        final fun <get-editedTimestamp>(): kotlin.time/Instant? // dev.kord.core.cache.data/MessageSnapshotDataInner.editedTimestamp.<get-editedTimestamp>|<get-editedTimestamp>(){}[0]
+    final val embeds // dev.kord.core.cache.data/MessageSnapshotDataInner.embeds|{}embeds[0]
+        final fun <get-embeds>(): kotlin.collections/List<dev.kord.core.cache.data/EmbedData> // dev.kord.core.cache.data/MessageSnapshotDataInner.embeds.<get-embeds>|<get-embeds>(){}[0]
+    final val flags // dev.kord.core.cache.data/MessageSnapshotDataInner.flags|{}flags[0]
+        final fun <get-flags>(): dev.kord.common.entity.optional/Optional<dev.kord.common.entity/MessageFlags> // dev.kord.core.cache.data/MessageSnapshotDataInner.flags.<get-flags>|<get-flags>(){}[0]
+    final val mentionRoles // dev.kord.core.cache.data/MessageSnapshotDataInner.mentionRoles|{}mentionRoles[0]
+        final fun <get-mentionRoles>(): dev.kord.common.entity.optional/Optional<kotlin.collections/List<dev.kord.common.entity/Snowflake>> // dev.kord.core.cache.data/MessageSnapshotDataInner.mentionRoles.<get-mentionRoles>|<get-mentionRoles>(){}[0]
+    final val mentions // dev.kord.core.cache.data/MessageSnapshotDataInner.mentions|{}mentions[0]
+        final fun <get-mentions>(): kotlin.collections/List<dev.kord.common.entity/Snowflake> // dev.kord.core.cache.data/MessageSnapshotDataInner.mentions.<get-mentions>|<get-mentions>(){}[0]
+    final val stickers // dev.kord.core.cache.data/MessageSnapshotDataInner.stickers|{}stickers[0]
+        final fun <get-stickers>(): dev.kord.common.entity.optional/Optional<kotlin.collections/List<dev.kord.core.cache.data/StickerItemData>> // dev.kord.core.cache.data/MessageSnapshotDataInner.stickers.<get-stickers>|<get-stickers>(){}[0]
+    final val timestamp // dev.kord.core.cache.data/MessageSnapshotDataInner.timestamp|{}timestamp[0]
+        final fun <get-timestamp>(): kotlin.time/Instant // dev.kord.core.cache.data/MessageSnapshotDataInner.timestamp.<get-timestamp>|<get-timestamp>(){}[0]
+    final val type // dev.kord.core.cache.data/MessageSnapshotDataInner.type|{}type[0]
+        final fun <get-type>(): dev.kord.common.entity/MessageType // dev.kord.core.cache.data/MessageSnapshotDataInner.type.<get-type>|<get-type>(){}[0]
+
+    final fun component1(): kotlin/String // dev.kord.core.cache.data/MessageSnapshotDataInner.component1|component1(){}[0]
+    final fun component10(): dev.kord.common.entity.optional/Optional<kotlin.collections/List<dev.kord.core.cache.data/StickerItemData>> // dev.kord.core.cache.data/MessageSnapshotDataInner.component10|component10(){}[0]
+    final fun component11(): dev.kord.common.entity.optional/Optional<kotlin.collections/List<dev.kord.core.cache.data/ComponentData>> // dev.kord.core.cache.data/MessageSnapshotDataInner.component11|component11(){}[0]
+    final fun component2(): kotlin.time/Instant // dev.kord.core.cache.data/MessageSnapshotDataInner.component2|component2(){}[0]
+    final fun component3(): kotlin.time/Instant? // dev.kord.core.cache.data/MessageSnapshotDataInner.component3|component3(){}[0]
+    final fun component4(): kotlin.collections/List<dev.kord.common.entity/Snowflake> // dev.kord.core.cache.data/MessageSnapshotDataInner.component4|component4(){}[0]
+    final fun component5(): dev.kord.common.entity.optional/Optional<kotlin.collections/List<dev.kord.common.entity/Snowflake>> // dev.kord.core.cache.data/MessageSnapshotDataInner.component5|component5(){}[0]
+    final fun component6(): kotlin.collections/List<dev.kord.core.cache.data/AttachmentData> // dev.kord.core.cache.data/MessageSnapshotDataInner.component6|component6(){}[0]
+    final fun component7(): kotlin.collections/List<dev.kord.core.cache.data/EmbedData> // dev.kord.core.cache.data/MessageSnapshotDataInner.component7|component7(){}[0]
+    final fun component8(): dev.kord.common.entity/MessageType // dev.kord.core.cache.data/MessageSnapshotDataInner.component8|component8(){}[0]
+    final fun component9(): dev.kord.common.entity.optional/Optional<dev.kord.common.entity/MessageFlags> // dev.kord.core.cache.data/MessageSnapshotDataInner.component9|component9(){}[0]
+    final fun copy(kotlin/String = ..., kotlin.time/Instant = ..., kotlin.time/Instant? = ..., kotlin.collections/List<dev.kord.common.entity/Snowflake> = ..., dev.kord.common.entity.optional/Optional<kotlin.collections/List<dev.kord.common.entity/Snowflake>> = ..., kotlin.collections/List<dev.kord.core.cache.data/AttachmentData> = ..., kotlin.collections/List<dev.kord.core.cache.data/EmbedData> = ..., dev.kord.common.entity/MessageType = ..., dev.kord.common.entity.optional/Optional<dev.kord.common.entity/MessageFlags> = ..., dev.kord.common.entity.optional/Optional<kotlin.collections/List<dev.kord.core.cache.data/StickerItemData>> = ..., dev.kord.common.entity.optional/Optional<kotlin.collections/List<dev.kord.core.cache.data/ComponentData>> = ...): dev.kord.core.cache.data/MessageSnapshotDataInner // dev.kord.core.cache.data/MessageSnapshotDataInner.copy|copy(kotlin.String;kotlin.time.Instant;kotlin.time.Instant?;kotlin.collections.List<dev.kord.common.entity.Snowflake>;dev.kord.common.entity.optional.Optional<kotlin.collections.List<dev.kord.common.entity.Snowflake>>;kotlin.collections.List<dev.kord.core.cache.data.AttachmentData>;kotlin.collections.List<dev.kord.core.cache.data.EmbedData>;dev.kord.common.entity.MessageType;dev.kord.common.entity.optional.Optional<dev.kord.common.entity.MessageFlags>;dev.kord.common.entity.optional.Optional<kotlin.collections.List<dev.kord.core.cache.data.StickerItemData>>;dev.kord.common.entity.optional.Optional<kotlin.collections.List<dev.kord.core.cache.data.ComponentData>>){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.kord.core.cache.data/MessageSnapshotDataInner.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.kord.core.cache.data/MessageSnapshotDataInner.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.kord.core.cache.data/MessageSnapshotDataInner.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<dev.kord.core.cache.data/MessageSnapshotDataInner> { // dev.kord.core.cache.data/MessageSnapshotDataInner.$serializer|null[0]
+        final val descriptor // dev.kord.core.cache.data/MessageSnapshotDataInner.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // dev.kord.core.cache.data/MessageSnapshotDataInner.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // dev.kord.core.cache.data/MessageSnapshotDataInner.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): dev.kord.core.cache.data/MessageSnapshotDataInner // dev.kord.core.cache.data/MessageSnapshotDataInner.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, dev.kord.core.cache.data/MessageSnapshotDataInner) // dev.kord.core.cache.data/MessageSnapshotDataInner.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;dev.kord.core.cache.data.MessageSnapshotDataInner){}[0]
+    }
+
+    final object Companion { // dev.kord.core.cache.data/MessageSnapshotDataInner.Companion|null[0]
+        final val $childSerializers // dev.kord.core.cache.data/MessageSnapshotDataInner.Companion.$childSerializers|{}$childSerializers[0]
+
+        final fun from(dev.kord.common.entity/DiscordMessageSnapshotInner): dev.kord.core.cache.data/MessageSnapshotDataInner // dev.kord.core.cache.data/MessageSnapshotDataInner.Companion.from|from(dev.kord.common.entity.DiscordMessageSnapshotInner){}[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<dev.kord.core.cache.data/MessageSnapshotDataInner> // dev.kord.core.cache.data/MessageSnapshotDataInner.Companion.serializer|serializer(){}[0]
     }
 }
 
@@ -9989,7 +10048,7 @@ final class dev.kord.core.entity/MessageSnapshot : dev.kord.core/KordObject { //
     final val kord // dev.kord.core.entity/MessageSnapshot.kord|{}kord[0]
         final fun <get-kord>(): dev.kord.core/Kord // dev.kord.core.entity/MessageSnapshot.kord.<get-kord>|<get-kord>(){}[0]
     final val mentionRoles // dev.kord.core.entity/MessageSnapshot.mentionRoles|{}mentionRoles[0]
-        final fun <get-mentionRoles>(): kotlin.collections/List<dev.kord.common.entity/Snowflake> // dev.kord.core.entity/MessageSnapshot.mentionRoles.<get-mentionRoles>|<get-mentionRoles>(){}[0]
+        final fun <get-mentionRoles>(): dev.kord.common.entity.optional/Optional<kotlin.collections/List<dev.kord.common.entity/Snowflake>> // dev.kord.core.entity/MessageSnapshot.mentionRoles.<get-mentionRoles>|<get-mentionRoles>(){}[0]
     final val mentions // dev.kord.core.entity/MessageSnapshot.mentions|{}mentions[0]
         final fun <get-mentions>(): kotlin.collections/List<dev.kord.common.entity/Snowflake> // dev.kord.core.entity/MessageSnapshot.mentions.<get-mentions>|<get-mentions>(){}[0]
     final val timestamp // dev.kord.core.entity/MessageSnapshot.timestamp|{}timestamp[0]
