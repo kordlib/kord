@@ -7,12 +7,11 @@ import dev.kord.rest.request.RequestIdentifier
 import dev.kord.rest.request.identifier
 import io.github.oshai.kotlinlogging.KLogger
 import kotlinx.atomicfu.atomic
-import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.sync.Mutex
 import kotlin.time.Clock
-import kotlin.time.Instant
 import kotlin.time.Duration.Companion.minutes
+import kotlin.time.Instant
 
 public abstract class AbstractRateLimiter internal constructor(public val clock: Clock) : RequestRateLimiter {
     internal abstract val logger: KLogger
@@ -37,10 +36,18 @@ public abstract class AbstractRateLimiter internal constructor(public val clock:
             globalSuspensionPoint.value.await()
         }
         val buckets = request.buckets
-        buckets.forEach { it.awaitAndLock() }
-
-        autoBanRateLimiter.consume()
-        return newToken(request, buckets)
+        val lockedBuckets = mutableListOf<BucketKey>()
+        try {
+            buckets.sortedBy { it.id.value }.forEach {
+                it.awaitAndLock()
+                lockedBuckets += it.id
+            }
+            autoBanRateLimiter.consume()
+            return newToken(request, buckets)
+        } catch (e: Throwable) {
+            lockedBuckets.forEach { it.bucket.unlock() }
+            throw e
+        }
     }
 
     internal abstract fun newToken(request: Request<*, *>, buckets: List<Bucket>): RequestToken
@@ -50,17 +57,16 @@ public abstract class AbstractRateLimiter internal constructor(public val clock:
         private val identity: RequestIdentifier,
         private val requestBuckets: List<Bucket>
     ) : RequestToken {
-        private val completableDeferred = CompletableDeferred<Unit>()
+        private val completedFlag = atomic(false)
 
         override val completed: Boolean
-            get() = completableDeferred.isCompleted
+            get() = completedFlag.value
 
-        override suspend fun complete(response: RequestResponse) {
-            with(rateLimiter) {
+        override suspend fun complete(response: RequestResponse) = with(rateLimiter) {
+            try {
                 val key = response.bucketKey
                 if (key != null) {
                     if (identity.addBucket(key)) {
-
                         logger.trace { "[DISCOVERED]:[BUCKET]:Bucket discovered for ${key.bucket.id.value}" }
                         buckets[key] = key.bucket
                     }
@@ -71,15 +77,17 @@ public abstract class AbstractRateLimiter internal constructor(public val clock:
                         logger.trace { "[RATE LIMIT]:[GLOBAL]:exhausted until ${response.reset.value}" }
                         globalSuspensionPoint.value = response.reset.value
                     }
+
                     is RequestResponse.BucketRateLimit -> {
                         logger.trace { "[RATE LIMIT]:[BUCKET]:Bucket ${response.bucketKey.value} was exhausted until ${response.reset.value}" }
                         response.bucketKey.bucket.updateReset(response.reset)
                     }
+
                     is RequestResponse.Accepted, RequestResponse.Error -> {}
                 }
-
-                completableDeferred.complete(Unit)
+            } finally {
                 requestBuckets.forEach { it.unlock() }
+                completedFlag.value = true
             }
         }
     }
@@ -90,8 +98,13 @@ public abstract class AbstractRateLimiter internal constructor(public val clock:
 
         suspend fun awaitAndLock() {
             mutex.lock()
-            logger.trace { "[BUCKET]:Bucket ${id.value} waiting until ${reset.value}" }
-            reset.value.await()
+            try {
+                logger.trace { "[BUCKET]:Bucket ${id.value} waiting until ${reset.value}" }
+                reset.value.await()
+            } catch (e: Throwable) {
+                mutex.unlock()
+                throw e
+            }
         }
 
         fun updateReset(newValue: Reset) {
