@@ -115,13 +115,14 @@ class MessageTest {
     fun `Message snapshots serialization`() = runTest {
         val message = Json.decodeFromString(DiscordMessage.serializer(), file("snapshots"))
 
-        with(message) {
+        with(message) outerWith@{
             messageSnapshots.value!!.size shouldBe 1
-            with(messageSnapshots.value!!.first().message) {
-                id shouldBe "1440000000000000000"
-                content shouldBe "forwarded content"
-                channelId shouldBe "290926798999357251"
-                type shouldBe MessageType.Default
+            with(messageSnapshots.value!!.first().message) innerWith@{
+                this@innerWith.content shouldBe "forwarded content"
+                this@innerWith.type shouldBe MessageType.Default
+                this@innerWith.attachments shouldBe emptyList()
+                this@innerWith.timestamp shouldBe Instant.parse("2026-11-29T10:00:00.000000+00:00")
+                this@innerWith.editedTimestamp shouldBe null
             }
         }
     }
