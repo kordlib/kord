@@ -8,6 +8,7 @@ import dev.kord.common.entity.DiscordSelectComponent
 import dev.kord.common.entity.DiscordSelectOption
 import dev.kord.common.entity.MediaGalleryItem
 import dev.kord.common.entity.SeparatorSpacingSize
+import dev.kord.common.entity.ThumbnailSize
 import dev.kord.common.entity.UnfurledMediaItem
 import dev.kord.common.entity.optional.Optional
 import dev.kord.common.entity.optional.OptionalBoolean
@@ -24,17 +25,22 @@ public class ThumbnailBuilder : AccessoryComponentBuilder {
 
     private var _spoiler: OptionalBoolean = OptionalBoolean.Missing
 
+    private var _size: Optional<ThumbnailSize> = Optional.Missing()
+
     public var url: String? by ::_url.delegate()
 
     public var description: String? by ::_description.delegate()
 
     public var spoiler: Boolean? by ::_spoiler.delegate()
 
+    public var size: ThumbnailSize? by ::_size.delegate()
+
     override fun build(): DiscordComponent = DiscordChatComponent(
         type = ComponentType.Thumbnail,
         media = _url.map { UnfurledMediaItem(it) },
         description = _description,
         spoiler = _spoiler,
+        size = _size,
     )
 }
 

@@ -1,10 +1,10 @@
 package dev.kord.core.entity.component
 
 import dev.kord.common.entity.ComponentType
-import dev.kord.common.entity.DiscordSelectOption
 import dev.kord.common.entity.MediaGalleryItem
 import dev.kord.common.entity.SeparatorSpacingSize
 import dev.kord.common.entity.Snowflake
+import dev.kord.common.entity.ThumbnailSize
 import dev.kord.common.entity.optional.map
 import dev.kord.common.entity.optional.mapList
 import dev.kord.common.entity.optional.orEmpty
@@ -104,6 +104,12 @@ public class ThumbnailComponent(override val data: ChatComponentData) : Accessor
      */
     public val spoiler: Boolean
         get() = data.spoiler.discordBoolean
+
+    /**
+     * Size of the thumbnail.
+     */
+    public val size: ThumbnailSize?
+        get() = data.size.value
 
 }
 

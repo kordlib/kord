@@ -59,6 +59,19 @@
     ]
 )
 
+@file:Generate(
+    INT_KORD_ENUM, name = "ThumbnailSize",
+    kDoc = "Size of a [thumbnail][dev.kord.common.entity.ComponentType.Thumbnail].",
+    docUrl = "https://docs.discord.com/developers/components/reference#thumbnail-thumbnail-sizes",
+    entries = [
+        Entry("LargeResponsive", intValue = 0),
+        Entry("Large", intValue = 1),
+        Entry("MediumResponsive", intValue = 2),
+        Entry("Medium", intValue = 3),
+        Entry("Small", intValue = 4),
+    ]
+)
+
 package dev.kord.common.entity
 
 import dev.kord.common.Color
@@ -206,6 +219,7 @@ public data class DiscordChatComponent(
     val file: Optional<UnfurledMediaItem> = Optional.Missing(),
     @SerialName("accent_color")
     val accentColor: Optional<Color?> = Optional.Missing(),
+    val size: Optional<ThumbnailSize> = Optional.Missing(),
 ) : DiscordComponent()
 
 @Serializable

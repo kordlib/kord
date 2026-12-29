@@ -1409,9 +1409,11 @@ public final class dev/kord/rest/builder/component/ThumbnailBuilder : dev/kord/r
 	public fun <init> ()V
 	public fun build ()Ldev/kord/common/entity/DiscordComponent;
 	public final fun getDescription ()Ljava/lang/String;
+	public final fun getSize ()Ldev/kord/common/entity/ThumbnailSize;
 	public final fun getSpoiler ()Ljava/lang/Boolean;
 	public final fun getUrl ()Ljava/lang/String;
 	public final fun setDescription (Ljava/lang/String;)V
+	public final fun setSize (Ldev/kord/common/entity/ThumbnailSize;)V
 	public final fun setSpoiler (Ljava/lang/Boolean;)V
 	public final fun setUrl (Ljava/lang/String;)V
 }
