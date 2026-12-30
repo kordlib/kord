@@ -106,10 +106,10 @@ public class ThumbnailComponent(override val data: ChatComponentData) : Accessor
         get() = data.spoiler.discordBoolean
 
     /**
-     * Size of the thumbnail.
+     * Size of the thumbnail. Defaults to [ThumbnailSize.LargeResponsive].
      */
     public val size: ThumbnailSize?
-        get() = data.size.value
+        get() = data.size.value?.run { ThumbnailSize.from(this) }
 
 }
 
@@ -144,13 +144,25 @@ public class FileComponent(override val data: ChatComponentData) : Component {
      * The file.
      */
     public val url: UnfurledMediaItem
-        get() = UnfurledMediaItem(data.image.value!!)
+        get() = UnfurledMediaItem(data.file.value!!)
 
     /**
      * Whether the media should be a spoiler (or blurred out).
      */
     public val spoiler: Boolean
         get() = data.spoiler.discordBoolean
+
+    /**
+     * The filename, always returned by the API.
+     */
+    public val name: String
+        get() = data.name.value!!
+
+    /**
+     * The file size in bytes, always returned by the API.
+     */
+    public val size: Int
+        get() = data.size.value!!
 
 }
 

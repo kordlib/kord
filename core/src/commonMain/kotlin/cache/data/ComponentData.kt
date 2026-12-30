@@ -15,7 +15,6 @@ import dev.kord.common.entity.DiscordTextInputComponent
 import dev.kord.common.entity.MediaGalleryItem
 import dev.kord.common.entity.SeparatorSpacingSize
 import dev.kord.common.entity.TextInputStyle
-import dev.kord.common.entity.ThumbnailSize
 import dev.kord.common.entity.UnfurledMediaItem
 import dev.kord.common.entity.optional.Optional
 import dev.kord.common.entity.optional.OptionalBoolean
@@ -84,6 +83,7 @@ public sealed class ComponentData {
                     spacing = spacing,
                     file = file,
                     accentColor = accentColor,
+                    name = name,
                     size = size
                 )
             }
@@ -213,13 +213,8 @@ public data class ChatComponentData(
     val spacing: Optional<SeparatorSpacingSize> = Optional.Missing(),
     val file: Optional<UnfurledMediaItem> = Optional.Missing(),
     val accentColor: Optional<Color?> = Optional.Missing(),
-    /*
-     * This property also exists for the File component, but we are not
-     * currently using it on that component, so I have set it to the ThumbnailSize
-     * enum. It will safely deserialize to an Unknown(Int) when deserializing
-     * from a file component.
-     */
-    val size: Optional<ThumbnailSize> = Optional.Missing(),
+    val name: Optional<String> = Optional.Missing(),
+    val size: OptionalInt = OptionalInt.Missing,
 ) : ComponentData()
 
 @Serializable

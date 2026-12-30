@@ -219,7 +219,8 @@ public data class DiscordChatComponent(
     val file: Optional<UnfurledMediaItem> = Optional.Missing(),
     @SerialName("accent_color")
     val accentColor: Optional<Color?> = Optional.Missing(),
-    val size: Optional<ThumbnailSize> = Optional.Missing(),
+    val name: Optional<String> = Optional.Missing(),
+    val size: OptionalInt = OptionalInt.Missing,
 ) : DiscordComponent()
 
 @Serializable

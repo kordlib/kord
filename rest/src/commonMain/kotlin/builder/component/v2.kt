@@ -25,22 +25,20 @@ public class ThumbnailBuilder : AccessoryComponentBuilder {
 
     private var _spoiler: OptionalBoolean = OptionalBoolean.Missing
 
-    private var _size: Optional<ThumbnailSize> = Optional.Missing()
-
     public var url: String? by ::_url.delegate()
 
     public var description: String? by ::_description.delegate()
 
     public var spoiler: Boolean? by ::_spoiler.delegate()
 
-    public var size: ThumbnailSize? by ::_size.delegate()
+    public var size: ThumbnailSize? = null
 
     override fun build(): DiscordComponent = DiscordChatComponent(
         type = ComponentType.Thumbnail,
         media = _url.map { UnfurledMediaItem(it) },
         description = _description,
         spoiler = _spoiler,
-        size = _size,
+        size = size?.value?.run { OptionalInt.Value(this) } ?: OptionalInt.Missing,
     )
 }
 
@@ -99,7 +97,7 @@ public class FileBuilder : ContainerComponentBuilder {
 
     override fun build(): DiscordComponent = DiscordChatComponent(
         type = ComponentType.File,
-        media = _url.map { UnfurledMediaItem(it) },
+        file = _url.map { UnfurledMediaItem(it) },
         spoiler = _spoiler
     )
 }
