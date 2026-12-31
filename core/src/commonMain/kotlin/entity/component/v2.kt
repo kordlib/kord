@@ -245,6 +245,13 @@ public class FileUploadComponent(override val data: SelectComponentData) : Compo
         get() = data.required.discordBoolean
 
     /**
+     * Allowed file extensions. Empty list means file extension goes unchecked.
+     * See https://docs.discord.com/developers/reference#file-type-filtering.
+     */
+    public val fileTypes: List<String>
+        get() = data.fileTypes.orEmpty()
+
+    /**
      * The selected values, the expected range should between 0 and 25.
      *
      * @see SelectMenuBuilder.allowedValues

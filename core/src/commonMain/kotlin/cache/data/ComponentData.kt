@@ -151,7 +151,8 @@ public sealed class ComponentData {
                     required = required,
                     value = value,
                     values = values,
-                    channelTypes = channelTypes
+                    channelTypes = channelTypes,
+                    fileTypes = fileTypes
                 )
             }
 
@@ -283,6 +284,7 @@ public data class SelectComponentData(
     override val value: Optional<String?> = Optional.Missing(),
     val values: Optional<List<String>> = Optional.Missing(),
     override val channelTypes: Optional<List<ChannelType>> = Optional.Missing(),
+    val fileTypes: Optional<List<String>> = Optional.Missing(),
 ) : ComponentData()
 
 @Serializable

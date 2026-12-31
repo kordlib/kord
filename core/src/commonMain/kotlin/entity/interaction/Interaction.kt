@@ -6,8 +6,6 @@ import dev.kord.common.entity.InteractionContextType
 import dev.kord.common.entity.InteractionType
 import dev.kord.common.entity.Snowflake
 import dev.kord.common.entity.optional.OptionalSnowflake
-import dev.kord.common.entity.optional.mapList
-import dev.kord.common.entity.optional.orEmpty
 import dev.kord.core.Kord
 import dev.kord.core.behavior.interaction.InteractionBehavior
 import dev.kord.core.cache.data.InteractionData
@@ -63,7 +61,7 @@ public sealed interface Interaction : InteractionBehavior {
      * For [monetized apps](https://discord.com/developers/docs/monetization/overview), any [Entitlement]s for the
      * [invoking user][user], representing access to premium [Sku]s.
      */
-    public val entitlements: List<Entitlement> get() = data.entitlements.mapList { Entitlement(it, kord) }.orEmpty()
+    public val entitlements: List<Entitlement> get() = data.entitlements.map { Entitlement(it, kord) }
 
     /**
      * Map of the authorizing users id by [type][ApplicationIntegrationType].

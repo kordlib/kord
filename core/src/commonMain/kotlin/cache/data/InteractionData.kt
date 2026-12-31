@@ -31,7 +31,7 @@ public data class InteractionData(
     val guildLocale: Optional<Locale> = Optional.Missing(),
     val authorizingIntegrationOwners: Map<ApplicationIntegrationType, Snowflake>,
     val context: Optional<InteractionContextType> = Optional.Missing(),
-    val entitlements: Optional<List<EntitlementData>> = Optional.Missing(),
+    val entitlements: List<EntitlementData>,
     val attachmentSizeLimit: Int
 ) {
     public companion object {
@@ -59,7 +59,7 @@ public data class InteractionData(
                     guildLocale,
                     authorizingIntegrationOwners,
                     context,
-                    entitlements.mapList { EntitlementData.from(it) },
+                    entitlements.map { EntitlementData.from(it) },
                     attachmentSizeLimit
                 )
             }

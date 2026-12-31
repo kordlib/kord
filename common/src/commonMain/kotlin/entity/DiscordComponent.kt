@@ -310,6 +310,8 @@ public data class DiscordSelectComponent(
     override val label: Optional<String> = Optional.Missing(),
     override val emoji: Optional<DiscordPartialEmoji> = Optional.Missing(),
     override val url: Optional<String> = Optional.Missing(),
+    @SerialName("file_types")
+    val fileTypes: Optional<List<String>> = Optional.Missing(),
 ) : DiscordComponent()
 
 @Serializable

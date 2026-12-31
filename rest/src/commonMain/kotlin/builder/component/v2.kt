@@ -106,6 +106,7 @@ public class FileUploadBuilder(public val customId: String) : ContainerComponent
     private var _minValues: OptionalInt = OptionalInt.Missing
     private var _maxValues: OptionalInt = OptionalInt.Missing
     private var _required: OptionalBoolean = OptionalBoolean.Missing
+    private var _fileTypes: Optional<List<String>> = Optional.Missing()
 
     public var minValues: Int? by ::_minValues.delegate()
 
@@ -113,12 +114,15 @@ public class FileUploadBuilder(public val customId: String) : ContainerComponent
 
     public var required: Boolean? by ::_required.delegate()
 
-    override fun build(): DiscordComponent = DiscordChatComponent(
+    public var fileTypes: List<String>? by ::_fileTypes.delegate()
+
+    override fun build(): DiscordComponent = DiscordSelectComponent(
         type = ComponentType.FileUpload,
         customId = Optional(customId),
         minValues = _minValues,
         maxValues = _maxValues,
-        required = _required
+        required = _required,
+        fileTypes = _fileTypes,
     )
 }
 
