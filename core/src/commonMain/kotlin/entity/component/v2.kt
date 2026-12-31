@@ -1,10 +1,10 @@
 package dev.kord.core.entity.component
 
 import dev.kord.common.entity.ComponentType
-import dev.kord.common.entity.DiscordSelectOption
 import dev.kord.common.entity.MediaGalleryItem
 import dev.kord.common.entity.SeparatorSpacingSize
 import dev.kord.common.entity.Snowflake
+import dev.kord.common.entity.ThumbnailSize
 import dev.kord.common.entity.optional.map
 import dev.kord.common.entity.optional.mapList
 import dev.kord.common.entity.optional.orEmpty
@@ -105,6 +105,12 @@ public class ThumbnailComponent(override val data: ChatComponentData) : Accessor
     public val spoiler: Boolean
         get() = data.spoiler.discordBoolean
 
+    /**
+     * Size of the thumbnail. Defaults to [ThumbnailSize.LargeResponsive].
+     */
+    public val size: ThumbnailSize?
+        get() = data.size.value?.run { ThumbnailSize.from(this) }
+
 }
 
 /**
@@ -138,13 +144,25 @@ public class FileComponent(override val data: ChatComponentData) : Component {
      * The file.
      */
     public val url: UnfurledMediaItem
-        get() = UnfurledMediaItem(data.image.value!!)
+        get() = UnfurledMediaItem(data.file.value!!)
 
     /**
      * Whether the media should be a spoiler (or blurred out).
      */
     public val spoiler: Boolean
         get() = data.spoiler.discordBoolean
+
+    /**
+     * The filename, always returned by the API.
+     */
+    public val name: String
+        get() = data.name.value!!
+
+    /**
+     * The file size in bytes, always returned by the API.
+     */
+    public val size: Int
+        get() = data.size.value!!
 
 }
 
@@ -225,6 +243,13 @@ public class FileUploadComponent(override val data: SelectComponentData) : Compo
     /** whether the file upload requires files to be uploaded before submitting the modal (defaults to `true`). */
     public val required: Boolean
         get() = data.required.discordBoolean
+
+    /**
+     * Allowed file extensions. Empty list means file extension goes unchecked.
+     * See https://docs.discord.com/developers/reference#file-type-filtering.
+     */
+    public val fileTypes: List<String>
+        get() = data.fileTypes.orEmpty()
 
     /**
      * The selected values, the expected range should between 0 and 25.

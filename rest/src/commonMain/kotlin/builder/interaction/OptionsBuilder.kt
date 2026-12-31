@@ -20,8 +20,6 @@ public sealed class OptionsBuilder(
     override var description: String,
     public val type: ApplicationCommandOptionType,
 ) : LocalizedNameCreateBuilder, LocalizedDescriptionCreateBuilder, RequestBuilder<ApplicationCommandOption> {
-    internal var _default: OptionalBoolean = OptionalBoolean.Missing
-    public var default: Boolean? by ::_default.delegate()
     internal var _nameLocalizations: Optional<MutableMap<Locale, String>?> = Optional.Missing()
     override var nameLocalizations: MutableMap<Locale, String>? by ::_nameLocalizations.delegate()
     internal var _descriptionLocalizations: Optional<MutableMap<Locale, String>?> = Optional.Missing()
@@ -47,7 +45,6 @@ public sealed class OptionsBuilder(
         _nameLocalizations,
         description,
         _descriptionLocalizations,
-        _default,
         _required,
         autocomplete = _autocomplete
     )
@@ -83,7 +80,6 @@ public sealed class BaseChoiceBuilder<T, C : Choice>(
         _descriptionLocalizations,
         choices = _choices,
         required = _required,
-        default = _default,
         autocomplete = _autocomplete,
     )
 }
@@ -133,7 +129,6 @@ public sealed class NumericOptionBuilder<T : Number, C : Choice>(
         descriptionLocalizations = _descriptionLocalizations,
         choices = _choices,
         required = _required,
-        default = _default,
         autocomplete = _autocomplete,
         minValue = _minValue.map { JsonPrimitive(it) },
         maxValue = _maxValue.map { JsonPrimitive(it) },
@@ -192,7 +187,6 @@ public class StringChoiceBuilder(name: String, description: String) :
         descriptionLocalizations = _descriptionLocalizations,
         choices = _choices,
         required = _required,
-        default = _default,
         autocomplete = _autocomplete,
         minLength = _minLength,
         maxLength = _maxLength
@@ -222,7 +216,6 @@ public class ChannelBuilder(name: String, description: String) :
         _nameLocalizations,
         description,
         _descriptionLocalizations,
-        _default,
         _required,
         autocomplete = _autocomplete,
         channelTypes = _channelTypes
@@ -235,7 +228,22 @@ public class MentionableBuilder(name: String, description: String) :
 
 @KordDsl
 public class AttachmentBuilder(name: String, description: String) :
-    OptionsBuilder(name, description, ApplicationCommandOptionType.Attachment)
+    OptionsBuilder(name, description, ApplicationCommandOptionType.Attachment) {
+
+    private var _fileTypes: Optional<MutableList<String>> = Optional.Missing()
+    public var fileTypes: MutableList<String>? by ::_fileTypes.delegate()
+
+    override fun toRequest(): ApplicationCommandOption = ApplicationCommandOption(
+        type,
+        name,
+        _nameLocalizations,
+        description,
+        _descriptionLocalizations,
+        _required,
+        autocomplete = _autocomplete,
+        fileTypes = _fileTypes
+    )
+}
 
 @KordDsl
 public sealed class BaseCommandOptionBuilder(

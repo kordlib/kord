@@ -2303,6 +2303,9 @@ final class dev.kord.rest.builder.component/FileUploadBuilder : dev.kord.rest.bu
     final val customId // dev.kord.rest.builder.component/FileUploadBuilder.customId|{}customId[0]
         final fun <get-customId>(): kotlin/String // dev.kord.rest.builder.component/FileUploadBuilder.customId.<get-customId>|<get-customId>(){}[0]
 
+    final var fileTypes // dev.kord.rest.builder.component/FileUploadBuilder.fileTypes|{}fileTypes[0]
+        final fun <get-fileTypes>(): kotlin.collections/List<kotlin/String>? // dev.kord.rest.builder.component/FileUploadBuilder.fileTypes.<get-fileTypes>|<get-fileTypes>(){}[0]
+        final fun <set-fileTypes>(kotlin.collections/List<kotlin/String>?) // dev.kord.rest.builder.component/FileUploadBuilder.fileTypes.<set-fileTypes>|<set-fileTypes>(kotlin.collections.List<kotlin.String>?){}[0]
     final var maxValues // dev.kord.rest.builder.component/FileUploadBuilder.maxValues|{}maxValues[0]
         final fun <get-maxValues>(): kotlin/Int? // dev.kord.rest.builder.component/FileUploadBuilder.maxValues.<get-maxValues>|<get-maxValues>(){}[0]
         final fun <set-maxValues>(kotlin/Int?) // dev.kord.rest.builder.component/FileUploadBuilder.maxValues.<set-maxValues>|<set-maxValues>(kotlin.Int?){}[0]
@@ -2513,6 +2516,9 @@ final class dev.kord.rest.builder.component/ThumbnailBuilder : dev.kord.rest.bui
     final var description // dev.kord.rest.builder.component/ThumbnailBuilder.description|{}description[0]
         final fun <get-description>(): kotlin/String? // dev.kord.rest.builder.component/ThumbnailBuilder.description.<get-description>|<get-description>(){}[0]
         final fun <set-description>(kotlin/String?) // dev.kord.rest.builder.component/ThumbnailBuilder.description.<set-description>|<set-description>(kotlin.String?){}[0]
+    final var size // dev.kord.rest.builder.component/ThumbnailBuilder.size|{}size[0]
+        final fun <get-size>(): dev.kord.common.entity/ThumbnailSize? // dev.kord.rest.builder.component/ThumbnailBuilder.size.<get-size>|<get-size>(){}[0]
+        final fun <set-size>(dev.kord.common.entity/ThumbnailSize?) // dev.kord.rest.builder.component/ThumbnailBuilder.size.<set-size>|<set-size>(dev.kord.common.entity.ThumbnailSize?){}[0]
     final var spoiler // dev.kord.rest.builder.component/ThumbnailBuilder.spoiler|{}spoiler[0]
         final fun <get-spoiler>(): kotlin/Boolean? // dev.kord.rest.builder.component/ThumbnailBuilder.spoiler.<get-spoiler>|<get-spoiler>(){}[0]
         final fun <set-spoiler>(kotlin/Boolean?) // dev.kord.rest.builder.component/ThumbnailBuilder.spoiler.<set-spoiler>|<set-spoiler>(kotlin.Boolean?){}[0]
@@ -2969,6 +2975,12 @@ final class dev.kord.rest.builder.integration/IntegrationModifyBuilder : dev.kor
 
 final class dev.kord.rest.builder.interaction/AttachmentBuilder : dev.kord.rest.builder.interaction/OptionsBuilder { // dev.kord.rest.builder.interaction/AttachmentBuilder|null[0]
     constructor <init>(kotlin/String, kotlin/String) // dev.kord.rest.builder.interaction/AttachmentBuilder.<init>|<init>(kotlin.String;kotlin.String){}[0]
+
+    final var fileTypes // dev.kord.rest.builder.interaction/AttachmentBuilder.fileTypes|{}fileTypes[0]
+        final fun <get-fileTypes>(): kotlin.collections/MutableList<kotlin/String>? // dev.kord.rest.builder.interaction/AttachmentBuilder.fileTypes.<get-fileTypes>|<get-fileTypes>(){}[0]
+        final fun <set-fileTypes>(kotlin.collections/MutableList<kotlin/String>?) // dev.kord.rest.builder.interaction/AttachmentBuilder.fileTypes.<set-fileTypes>|<set-fileTypes>(kotlin.collections.MutableList<kotlin.String>?){}[0]
+
+    final fun toRequest(): dev.kord.common.entity/ApplicationCommandOption // dev.kord.rest.builder.interaction/AttachmentBuilder.toRequest|toRequest(){}[0]
 }
 
 final class dev.kord.rest.builder.interaction/BooleanBuilder : dev.kord.rest.builder.interaction/OptionsBuilder { // dev.kord.rest.builder.interaction/BooleanBuilder|null[0]
@@ -9294,9 +9306,6 @@ sealed class dev.kord.rest.builder.interaction/OptionsBuilder : dev.kord.rest.bu
     final var autocomplete // dev.kord.rest.builder.interaction/OptionsBuilder.autocomplete|{}autocomplete[0]
         final fun <get-autocomplete>(): kotlin/Boolean? // dev.kord.rest.builder.interaction/OptionsBuilder.autocomplete.<get-autocomplete>|<get-autocomplete>(){}[0]
         final fun <set-autocomplete>(kotlin/Boolean?) // dev.kord.rest.builder.interaction/OptionsBuilder.autocomplete.<set-autocomplete>|<set-autocomplete>(kotlin.Boolean?){}[0]
-    final var default // dev.kord.rest.builder.interaction/OptionsBuilder.default|{}default[0]
-        final fun <get-default>(): kotlin/Boolean? // dev.kord.rest.builder.interaction/OptionsBuilder.default.<get-default>|<get-default>(){}[0]
-        final fun <set-default>(kotlin/Boolean?) // dev.kord.rest.builder.interaction/OptionsBuilder.default.<set-default>|<set-default>(kotlin.Boolean?){}[0]
     final var required // dev.kord.rest.builder.interaction/OptionsBuilder.required|{}required[0]
         final fun <get-required>(): kotlin/Boolean? // dev.kord.rest.builder.interaction/OptionsBuilder.required.<get-required>|<get-required>(){}[0]
         final fun <set-required>(kotlin/Boolean?) // dev.kord.rest.builder.interaction/OptionsBuilder.required.<set-required>|<set-required>(kotlin.Boolean?){}[0]

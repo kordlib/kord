@@ -8,6 +8,7 @@ import dev.kord.common.entity.DiscordSelectComponent
 import dev.kord.common.entity.DiscordSelectOption
 import dev.kord.common.entity.MediaGalleryItem
 import dev.kord.common.entity.SeparatorSpacingSize
+import dev.kord.common.entity.ThumbnailSize
 import dev.kord.common.entity.UnfurledMediaItem
 import dev.kord.common.entity.optional.Optional
 import dev.kord.common.entity.optional.OptionalBoolean
@@ -30,11 +31,14 @@ public class ThumbnailBuilder : AccessoryComponentBuilder {
 
     public var spoiler: Boolean? by ::_spoiler.delegate()
 
+    public var size: ThumbnailSize? = null
+
     override fun build(): DiscordComponent = DiscordChatComponent(
         type = ComponentType.Thumbnail,
         media = _url.map { UnfurledMediaItem(it) },
         description = _description,
         spoiler = _spoiler,
+        size = size?.value?.run { OptionalInt.Value(this) } ?: OptionalInt.Missing,
     )
 }
 
@@ -93,7 +97,7 @@ public class FileBuilder : ContainerComponentBuilder {
 
     override fun build(): DiscordComponent = DiscordChatComponent(
         type = ComponentType.File,
-        media = _url.map { UnfurledMediaItem(it) },
+        file = _url.map { UnfurledMediaItem(it) },
         spoiler = _spoiler
     )
 }
@@ -102,6 +106,7 @@ public class FileUploadBuilder(public val customId: String) : ContainerComponent
     private var _minValues: OptionalInt = OptionalInt.Missing
     private var _maxValues: OptionalInt = OptionalInt.Missing
     private var _required: OptionalBoolean = OptionalBoolean.Missing
+    private var _fileTypes: Optional<List<String>> = Optional.Missing()
 
     public var minValues: Int? by ::_minValues.delegate()
 
@@ -109,12 +114,15 @@ public class FileUploadBuilder(public val customId: String) : ContainerComponent
 
     public var required: Boolean? by ::_required.delegate()
 
-    override fun build(): DiscordComponent = DiscordChatComponent(
+    public var fileTypes: List<String>? by ::_fileTypes.delegate()
+
+    override fun build(): DiscordComponent = DiscordSelectComponent(
         type = ComponentType.FileUpload,
         customId = Optional(customId),
         minValues = _minValues,
         maxValues = _maxValues,
-        required = _required
+        required = _required,
+        fileTypes = _fileTypes,
     )
 }
 

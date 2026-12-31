@@ -169,7 +169,6 @@ public data class ApplicationCommandOption(
     val description: String,
     @SerialName("description_localizations")
     val descriptionLocalizations: Optional<Map<Locale, String>?> = Optional.Missing(),
-    val default: OptionalBoolean = OptionalBoolean.Missing,
     val required: OptionalBoolean = OptionalBoolean.Missing,
     val choices: Optional<List<Choice>> = Optional.Missing(),
     val autocomplete: OptionalBoolean = OptionalBoolean.Missing,
@@ -183,7 +182,9 @@ public data class ApplicationCommandOption(
     @SerialName("min_length")
     val minLength: OptionalInt = OptionalInt.Missing,
     @SerialName("max_length")
-    val maxLength: OptionalInt = OptionalInt.Missing
+    val maxLength: OptionalInt = OptionalInt.Missing,
+    @SerialName("file_types")
+    val fileTypes: Optional<List<String>> = Optional.Missing()
 )
 
 
@@ -303,8 +304,7 @@ public data class DiscordInteraction(
     @SerialName("authorizing_integration_owners")
     val authorizingIntegrationOwners: IntegrationOwners,
     val context: Optional<InteractionContextType> = Optional.Missing(),
-    // Don't trust the docs: This can be missing
-    val entitlements: Optional<List<DiscordEntitlement>> = Optional.Missing(),
+    val entitlements: List<DiscordEntitlement>,
     @SerialName("attachment_size_limit")
     val attachmentSizeLimit: Int,
 ) {

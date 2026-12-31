@@ -82,7 +82,9 @@ public sealed class ComponentData {
                     divider = divider,
                     spacing = spacing,
                     file = file,
-                    accentColor = accentColor
+                    accentColor = accentColor,
+                    name = name,
+                    size = size
                 )
             }
 
@@ -149,7 +151,8 @@ public sealed class ComponentData {
                     required = required,
                     value = value,
                     values = values,
-                    channelTypes = channelTypes
+                    channelTypes = channelTypes,
+                    fileTypes = fileTypes
                 )
             }
 
@@ -211,6 +214,8 @@ public data class ChatComponentData(
     val spacing: Optional<SeparatorSpacingSize> = Optional.Missing(),
     val file: Optional<UnfurledMediaItem> = Optional.Missing(),
     val accentColor: Optional<Color?> = Optional.Missing(),
+    val name: Optional<String> = Optional.Missing(),
+    val size: OptionalInt = OptionalInt.Missing,
 ) : ComponentData()
 
 @Serializable
@@ -279,6 +284,7 @@ public data class SelectComponentData(
     override val value: Optional<String?> = Optional.Missing(),
     val values: Optional<List<String>> = Optional.Missing(),
     override val channelTypes: Optional<List<ChannelType>> = Optional.Missing(),
+    val fileTypes: Optional<List<String>> = Optional.Missing(),
 ) : ComponentData()
 
 @Serializable

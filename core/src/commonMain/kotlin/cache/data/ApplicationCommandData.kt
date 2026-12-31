@@ -65,7 +65,6 @@ public data class ApplicationCommandOptionData(
     val type: ApplicationCommandOptionType,
     val name: String,
     val description: String,
-    val default: OptionalBoolean = OptionalBoolean.Missing,
     val required: OptionalBoolean = OptionalBoolean.Missing,
     val choices: Optional<List<ApplicationCommandOptionChoiceData>> = Optional.Missing(),
     val options: Optional<List<ApplicationCommandOptionData>> = Optional.Missing(),
@@ -73,7 +72,8 @@ public data class ApplicationCommandOptionData(
     val minValue: Optional<JsonPrimitive> = Optional.Missing(),
     val maxValue: Optional<JsonPrimitive> = Optional.Missing(),
     val minLength: OptionalInt = OptionalInt.Missing,
-    val maxLength: OptionalInt = OptionalInt.Missing
+    val maxLength: OptionalInt = OptionalInt.Missing,
+    val fileTypes: Optional<List<String>> = Optional.Missing()
 ) {
     public companion object {
         public fun from(data: ApplicationCommandOption): ApplicationCommandOptionData {
@@ -82,7 +82,6 @@ public data class ApplicationCommandOptionData(
                     type,
                     name,
                     description,
-                    default,
                     required,
                     choices.mapList { ApplicationCommandOptionChoiceData.from(it) },
                     options.mapList { inner -> from(inner) },
@@ -90,7 +89,8 @@ public data class ApplicationCommandOptionData(
                     minValue,
                     maxValue,
                     minLength,
-                    maxLength
+                    maxLength,
+                    fileTypes = fileTypes
                 )
             }
         }
@@ -118,7 +118,6 @@ public fun ApplicationCommandGroupData(data: ApplicationCommandOptionData): Appl
 public data class ApplicationCommandSubcommandData(
     val name: String,
     val description: String,
-    val isDefault: OptionalBoolean = OptionalBoolean.Missing,
     val parameters: Optional<List<ApplicationCommandParameterData>> = Optional.Missing(),
 )
 
@@ -128,7 +127,6 @@ public fun ApplicationCommandSubCommandData(data: ApplicationCommandOptionData):
     return ApplicationCommandSubcommandData(
         data.name,
         data.description,
-        data.default,
         data.options.mapList { ApplicationCommandParameterData(it) }
     )
 }
